@@ -149,6 +149,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            flex: 1;
         }
         
         .header-logo {
@@ -156,33 +157,31 @@
             width: auto;
             object-fit: contain;
             transition: transform 0.3s;
+            display: block;
         }
         
         .header-logo:hover {
             transform: scale(1.05);
         }
         
-        /* Logo dengan background transparan */
-        .logo-pgb {
-            /* Biarkan background asli */
-        }
-        
-        .logo-zbc {
-            /* Hapus background dengan memberikan efek */
-            mix-blend-mode: lighten;
-            background: transparent;
+        /* Logo ZBC dengan background transparan */
+        .logo-zbc-transparent {
+            filter: brightness(1.2) contrast(1.1);
+            mix-blend-mode: screen;
+            background: transparent !important;
         }
         
         .logo-center {
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-end; /* Geser ke kanan */
             gap: 2px;
             font-family: var(--font-heading);
             font-weight: 700;
             color: var(--accent);
-            text-align: center;
-            margin: 0 15px;
+            text-align: right;
+            margin-left: auto;
+            margin-right: 20px;
         }
         
         .logo-main {
@@ -756,6 +755,7 @@
             
             .logo-center {
                 font-size: 0.9rem;
+                margin-right: 10px;
             }
             
             .logo-main {
@@ -815,13 +815,15 @@
                 letter-spacing: 1px;
             }
             
-            /* Sembunyikan logo di mobile untuk ruang yang lebih baik */
-            .header-logo {
-                display: none;
+            /* Pada mobile, sembunyikan logo ZBC yang di kiri, biarkan hanya teks */
+            .logo-container .header-logo:first-child {
+                display: block;
             }
             
             .logo-center {
-                margin-left: 0;
+                text-align: center;
+                align-items: center;
+                margin: 0 auto;
             }
         }
         
@@ -902,9 +904,12 @@
         <div class="container header-container">
             <div class="logo-container">
                 <!-- Logo PGB di kiri -->
-                <img src="PGB.JPG" alt="PGB Logo" class="header-logo logo-pgb">
+                <img src="PGB.JPG" alt="PGB Logo" class="header-logo">
                 
-                <!-- Text tengah ZBC X PGB eFOOTBALL -->
+                <!-- Logo ZBC di kiri (dengan background di-crop) -->
+                <img src="ZBC.JPG" alt="ZBC Logo" class="header-logo logo-zbc-transparent">
+                
+                <!-- Text ZBC X PGB eFOOTBALL di kanan -->
                 <div class="logo-center">
                     <div class="logo-main">
                         <span class="logo-zbc-text">ZBC</span>
@@ -913,9 +918,6 @@
                     </div>
                     <div class="logo-sub">eFOOTBALL</div>
                 </div>
-                
-                <!-- Logo ZBC di kanan (tanpa background) -->
-                <img src="ZBC.JPG" alt="ZBC Logo" class="header-logo logo-zbc">
             </div>
             
             <button class="mobile-menu-btn" id="menuToggle">
@@ -1274,6 +1276,13 @@
             });
             
             fadeInOnScroll(); // Initial check
+            
+            // Crop background logo ZBC secara manual dengan JavaScript
+            const zbcLogo = document.querySelector('.logo-zbc-transparent');
+            if (zbcLogo) {
+                zbcLogo.style.backgroundColor = 'transparent';
+                zbcLogo.style.filter = 'brightness(1.2) contrast(1.1) drop-shadow(0 0 5px rgba(255, 51, 51, 0.5))';
+            }
         });
         
         window.addEventListener('scroll', fadeInOnScroll);
@@ -1283,10 +1292,11 @@
             const images = document.querySelectorAll('.header-logo');
             images.forEach(img => {
                 img.addEventListener('error', function() {
-                    if (this.classList.contains('logo-pgb')) {
+                    if (this.src.includes('PGB.JPG')) {
                         this.src = 'https://via.placeholder.com/150x50/FFD700/0A0A0A?text=PGB';
-                    } else if (this.classList.contains('logo-zbc')) {
+                    } else if (this.src.includes('ZBC.JPG')) {
                         this.src = 'https://via.placeholder.com/150x50/FF3333/0A0A0A?text=ZBC';
+                        this.classList.add('logo-zbc-transparent');
                     }
                 });
             });
